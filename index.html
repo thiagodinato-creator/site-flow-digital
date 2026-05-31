@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Flow Digital · WebSite Creator · Santos</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#07090f;
+  color:#e8eaf2;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+:root{
+  --blue:#2563EB;
+  --blue2:#3B82F6;
+  --blue3:#93C5FD;
+  --white:#E8EAF2;
+  --muted:#6B7280;
+  --card:#0e1220;
+  --border:rgba(59,130,246,.12);
+  --border2:rgba(255,255,255,.06);
+}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--blue);color:#fff}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:99;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  background:rgba(7,9,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+}
+.logo{
+  font-weight:800;font-size:1.1rem;letter-spacing:-.3px;
+  color:var(--white);display:flex;align-items:center;gap:8px;
+}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--blue2);
+  box-shadow:0 0 10px var(--blue2);
+}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nav-r a{font-size:.82rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-r a:hover{color:var(--white)}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--blue);color:#fff;
+  font-weight:600;font-size:.82rem;
+  padding:9px 20px;border-radius:8px;
+  transition:background .2s,box-shadow .2s;
+  box-shadow:0 0 20px rgba(37,99,235,.35);
+}
+.nav-btn:hover{background:var(--blue2);box-shadow:0 0 32px rgba(37,99,235,.5)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 40px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+  width:800px;height:500px;
+  background:radial-gradient(ellipse at center,rgba(37,99,235,.13) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-noise{
+  position:absolute;inset:0;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;text-align:center}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);
+  background:rgba(37,99,235,.07);
+  color:var(--blue3);
+  font-size:.75rem;font-weight:600;letter-spacing:.5px;
+  padding:7px 16px;border-radius:100px;
+  margin-bottom:32px;
+}
+.chip-pulse{
+  width:6px;height:6px;border-radius:50%;background:var(--blue2);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.5)}50%{box-shadow:0 0 0 5px rgba(59,130,246,0)}}
+
+.hero-h1{
+  font-size:clamp(2.4rem,5.5vw,4.2rem);
+  font-weight:800;line-height:1.12;
+  letter-spacing:-1.5px;color:var(--white);
+  margin-bottom:20px;
+}
+.hero-h1 .grad{
+  background:linear-gradient(135deg,var(--blue2),var(--blue3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-p{
+  font-size:1.05rem;font-weight:400;
+  color:var(--muted);line-height:1.75;
+  max-width:520px;margin:0 auto 40px;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-a{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue);color:#fff;
+  font-weight:700;font-size:.9rem;
+  padding:14px 30px;border-radius:10px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 0 32px rgba(37,99,235,.35);
+}
+.btn-a:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 0 48px rgba(37,99,235,.55)}
+.btn-b{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);color:var(--muted);
+  font-weight:500;font-size:.88rem;
+  padding:14px 26px;border-radius:10px;
+  transition:border-color .2s,color .2s;
+}
+.btn-b:hover{border-color:var(--border);color:var(--white)}
+.hero-stats{
+  display:flex;justify-content:center;gap:0;
+  margin-top:64px;padding-top:40px;
+  border-top:1px solid var(--border2);
+}
+.hs-item{padding:0 48px;text-align:center}
+.hs-item+.hs-item{border-left:1px solid var(--border2)}
+.hs-n{font-size:1.9rem;font-weight:800;color:var(--white);letter-spacing:-1px;display:block;margin-bottom:4px}
+.hs-l{font-size:.78rem;font-weight:400;color:var(--muted);line-height:1.5}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);padding:14px 0;background:rgba(255,255,255,.015)}
+.ticker-t{display:flex;width:max-content;animation:tk 24s linear infinite}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#374151;white-space:nowrap}
+.ti-s{margin:0 32px;color:var(--blue2);font-size:.55rem}
+
+/* ── BENTO ── */
+#bento{padding:100px 40px;max-width:1200px;margin:0 auto}
+.bento-label{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:14px}
+.bento-h{text-align:center;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;letter-spacing:-1px;color:var(--white);margin-bottom:60px;line-height:1.2}
+.bento-h .grad{background:linear-gradient(135deg,var(--blue2),var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:16px}
+
+/* card base */
+.bc{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:32px;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.bc:hover{border-color:var(--border);transform:translateY(-3px)}
+.bc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(59,130,246,.3),transparent);opacity:0;transition:opacity .25s}
+.bc:hover::before{opacity:1}
+
+.bc-1{grid-column:span 5}
+.bc-2{grid-column:span 7}
+.bc-3{grid-column:span 7}
+.bc-4{grid-column:span 5}
+.bc-5{grid-column:span 4}
+.bc-6{grid-column:span 4}
+.bc-7{grid-column:span 4}
+
+.bc-icon{
+  width:48px;height:48px;
+  background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.2);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:20px;
+}
+.bc-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--blue3);margin-bottom:14px;
+}
+.bc-h{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.3}
+.bc-p{font-size:.85rem;font-weight:400;color:var(--muted);line-height:1.7}
+
+/* Big stat card */
+.bc-stat .big-n{
+  font-size:3.6rem;font-weight:800;letter-spacing:-2px;
+  color:var(--white);line-height:1;margin-bottom:8px;
+  background:linear-gradient(135deg,#fff,var(--blue3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.bc-stat .big-l{font-size:.85rem;font-weight:400;color:var(--muted);line-height:1.5}
+
+/* Flow card */
+.flow-card{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(59,130,246,.06));border-color:var(--border)}
+.flow-card .bc-h{font-size:1.35rem}
+.flow-steps{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.fs{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border2);
+  border-radius:10px;padding:12px 14px;
+  transition:background .2s;
+}
+.fs:hover{background:rgba(37,99,235,.08)}
+.fs-num{
+  width:26px;height:26px;border-radius:6px;
+  background:var(--blue);color:#fff;
+  font-size:.72rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.fs-text{font-size:.82rem;font-weight:500;color:var(--white)}
+.fs-arr{margin-left:auto;color:var(--blue3);font-size:.8rem;opacity:.6}
+
+/* Result badge */
+.result-badge{
+  margin-top:12px;
+  background:rgba(37,197,104,.07);border:1px solid rgba(37,197,104,.18);
+  border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.rb-t{font-size:.82rem;font-weight:600;color:#4ade80}
+
+/* Highlight card */
+.hl-card{background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(59,130,246,.08));border-color:rgba(59,130,246,.25)}
+.hl-card .bc-h{font-size:1.45rem;line-height:1.2}
+
+/* Tags list */
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.t-tag{
+  font-size:.7rem;font-weight:600;letter-spacing:.3px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);
+  color:var(--blue3);padding:5px 12px;border-radius:100px;
+}
+
+/* Terminal mini */
+.mini-term{
+  background:#060810;border:1px solid var(--border2);
+  border-radius:10px;margin-top:16px;overflow:hidden;font-size:.75rem;
+}
+.mt-bar{
+  display:flex;align-items:center;gap:6px;
+  padding:9px 14px;background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--border2);
+}
+.td{width:9px;height:9px;border-radius:50%}
+.td1{background:#FF5F57}.td2{background:#FFBD2E}.td3{background:#28CA41}
+.mt-body{padding:14px;line-height:1.9;color:#4B5563}
+.tc{color:var(--blue3)}.tg{color:#4ade80}.ty{color:#FBBF24}
+
+/* ── SERVICOS ── */
+#servicos{padding:0 40px 100px;max-width:1200px;margin:0 auto}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.sc{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:36px 28px;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.sc:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.sc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue2),transparent);
+  transform:scaleX(0);transform-origin:center;transition:transform .35s;
+}
+.sc:hover::after{transform:scaleX(1)}
+.sc-num{
+  font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue3);margin-bottom:16px;
+}
+.sc-icon{font-size:1.6rem;margin-bottom:18px;display:block}
+.sc-h{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.sc-p{font-size:.83rem;font-weight:400;color:var(--muted);line-height:1.7}
+
+/* ── CTA ── */
+#cta{
+  padding:100px 40px;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--border2);
+}
+.cta-glow{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:900px;height:400px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(37,99,235,.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cta-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;text-align:center}
+.cta-h{
+  font-size:clamp(2rem,4vw,3.4rem);font-weight:800;
+  letter-spacing:-1.5px;color:var(--white);margin-bottom:16px;line-height:1.12;
+}
+.cta-h .grad{background:linear-gradient(135deg,var(--blue2),var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-p{font-size:.98rem;color:var(--muted);line-height:1.75;max-width:460px;margin:0 auto 40px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#25D366;color:#fff;
+  font-weight:700;font-size:.9rem;
+  padding:14px 32px;border-radius:10px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 0 32px rgba(37,211,102,.28);
+}
+.btn-wa:hover{background:#1dba58;transform:translateY(-2px);box-shadow:0 0 48px rgba(37,211,102,.45)}
+.btn-ig{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);color:var(--muted);
+  font-weight:500;font-size:.88rem;
+  padding:14px 26px;border-radius:10px;
+  transition:border-color .2s,color .2s;
+}
+.btn-ig:hover{border-color:var(--border);color:var(--white)}
+.cta-note{margin-top:24px;font-size:.74rem;color:#374151}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border2);
+  padding:32px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.fl{font-size:.9rem;font-weight:800;color:var(--white);display:flex;align-items:center;gap:7px}
+.fl-dot{width:7px;height:7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 8px var(--blue2)}
+.f-links{display:flex;gap:24px}
+.f-links a{font-size:.75rem;color:var(--muted);transition:color .2s}
+.f-links a:hover{color:var(--white)}
+.f-copy{font-size:.72rem;color:#1F2937}
+
+/* ── FLOAT ── */
+.float{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:52px;height:52px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 4px 24px rgba(37,211,102,.45);
+  transition:transform .2s,box-shadow .2s;
+}
+.float:hover{transform:scale(1.1);box-shadow:0 8px 36px rgba(37,211,102,.6)}
+.float-ring{
+  position:fixed;bottom:16px;right:16px;z-index:199;
+  width:68px;height:68px;border-radius:50%;
+  border:2px solid rgba(37,211,102,.28);
+  animation:ring 2.5s infinite;
+}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-r a{display:none}
+  #hero,#bento,#servicos,#cta{padding-left:20px;padding-right:20px}
+  .hero-h1{font-size:2.2rem;letter-spacing:-1px}
+  .hero-stats{gap:0;flex-wrap:nowrap}
+  .hs-item{padding:0 20px}
+  .bento-grid{grid-template-columns:1fr}
+  .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6,.bc-7{grid-column:span 1}
+  .serv-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Float WA -->
+<a class="float" href="https://wa.me/5513999999999" target="_blank">💬</a>
+<div class="float-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><div class="logo-dot"></div>Flow Digital</div>
+  <div class="nav-r">
+    <a href="#bento">Serviços</a>
+    <a href="#cta">Contato</a>
+    <a class="nav-btn" href="#cta">🚀 Quero meu site</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-inner">
+    <div class="hero-chip"><span class="chip-pulse"></span> Maior WebDesigner de Santos, SP</div>
+    <h1 class="hero-h1">
+      Seu Instagram vira<br>
+      <span class="grad">cliente no WhatsApp</span>
+    </h1>
+    <p class="hero-p">
+      Especialista em Landing Pages para negócios locais. Transformamos visitantes do seu Instagram em clientes prontos para comprar.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-a" href="#cta">🚀 Quero minha Landing Page</a>
+      <a class="btn-b" href="#bento">Conhecer serviços →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-item">
+        <span class="hs-n">3×</span>
+        <span class="hs-l">mais conversões com<br>landing page dedicada</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-n">24h</span>
+        <span class="hs-l">entrega rápida<br>para projetos básicos</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-n">Santos</span>
+        <span class="hs-l">referência em<br>web design local</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span class="ti">Web Design<span class="ti-s">✦</span></span>
+    <span class="ti">Landing Pages<span class="ti-s">✦</span></span>
+    <span class="ti">Santos SP<span class="ti-s">✦</span></span>
+    <span class="ti">Alta Conversão<span class="ti-s">✦</span></span>
+    <span class="ti">Instagram → WhatsApp<span class="ti-s">✦</span></span>
+    <span class="ti">Negócios Locais<span class="ti-s">✦</span></span>
+    <span class="ti">Flow Digital<span class="ti-s">✦</span></span>
+    <span class="ti">Web Design<span class="ti-s">✦</span></span>
+    <span class="ti">Landing Pages<span class="ti-s">✦</span></span>
+    <span class="ti">Santos SP<span class="ti-s">✦</span></span>
+    <span class="ti">Alta Conversão<span class="ti-s">✦</span></span>
+    <span class="ti">Instagram → WhatsApp<span class="ti-s">✦</span></span>
+    <span class="ti">Negócios Locais<span class="ti-s">✦</span></span>
+    <span class="ti">Flow Digital<span class="ti-s">✦</span></span>
+  </div>
+</div>
+
+<!-- BENTO GRID -->
+<section id="bento">
+  <div class="bento-label rv">Como trabalhamos</div>
+  <h2 class="bento-h rv d1">Tudo que você precisa para<br><span class="grad">vender mais online</span></h2>
+
+  <div class="bento-grid">
+
+    <!-- Card flow principal -->
+    <div class="bc bc-1 flow-card rv">
+      <div class="bc-tag">⚡ O processo</div>
+      <h3 class="bc-h">Do clique ao cliente em segundos</h3>
+      <p class="bc-p">Cada página é construída para conduzir o visitante até o botão de WhatsApp — sem distrações, sem rodeios.</p>
+      <div class="flow-steps">
+        <div class="fs"><span class="fs-num">1</span><span class="fs-text">Visitante chega pelo Instagram</span><span class="fs-arr">→</span></div>
+        <div class="fs"><span class="fs-num">2</span><span class="fs-text">Cai na sua Landing Page</span><span class="fs-arr">→</span></div>
+        <div class="fs"><span class="fs-num">3</span><span class="fs-text">Clica no botão de contato</span><span class="fs-arr">→</span></div>
+      </div>
+      <div class="result-badge"><span>💬</span><span class="rb-t">Cai direto no seu WhatsApp!</span></div>
+    </div>
+
+    <!-- Card highlight -->
+    <div class="bc bc-2 hl-card rv d1">
+      <div class="bc-tag">🎯 Resultado</div>
+      <h3 class="bc-h">Landing pages que convertem de verdade</h3>
+      <p class="bc-p" style="margin-bottom:20px">Não fazemos sites bonitos só para aparecer. Cada elemento tem um propósito: fazer o visitante virar cliente. Copywriting estratégico, layout focado e CTA irresistível.</p>
+      <div class="tag-list">
+        <span class="t-tag">Mobile First</span>
+        <span class="t-tag">Copywriting</span>
+        <span class="t-tag">CTA Estratégico</span>
+        <span class="t-tag">Alta Velocidade</span>
+        <span class="t-tag">SEO Local</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="bc bc-3 bc-stat rv d2">
+      <div class="bc-tag">📊 Impacto</div>
+      <div class="big-n">3×</div>
+      <p class="big-l">mais mensagens no WhatsApp para negócios com landing page dedicada comparado a quem usa apenas o Instagram</p>
+    </div>
+
+    <!-- Terminal card -->
+    <div class="bc bc-4 rv d1">
+      <div class="bc-tag">🛠 Processo</div>
+      <h3 class="bc-h">Do briefing ao ar em tempo recorde</h3>
+      <div class="mini-term">
+        <div class="mt-bar"><div class="td td1"></div><div class="td td2"></div><div class="td td3"></div></div>
+        <div class="mt-body">
+          <div><span class="tc">→</span> briefing recebido ✓</div>
+          <div><span class="tc">→</span> layout criado ✓</div>
+          <div><span class="tc">→</span> WhatsApp integrado ✓</div>
+          <div><span class="tg">✓</span> site no ar!</div>
+          <div style="color:#1F2937">$ <span style="display:inline-block;width:7px;height:13px;background:var(--blue2);vertical-align:middle;animation:blink 1s steps(1) infinite"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diferenciais row -->
+    <div class="bc bc-5 rv">
+      <div class="bc-icon">📱</div>
+      <h3 class="bc-h">Mobile First, sempre</h3>
+      <p class="bc-p">Seus clientes estão no celular. Toda página é projetada para telas pequenas primeiro.</p>
+    </div>
+    <div class="bc bc-6 rv d1">
+      <div class="bc-icon">⚡</div>
+      <h3 class="bc-h">Velocidade máxima</h3>
+      <p class="bc-p">Páginas leves que carregam em menos de 2 segundos. Google ama isso. Seus clientes também.</p>
+    </div>
+    <div class="bc bc-7 rv d2">
+      <div class="bc-icon">🎯</div>
+      <h3 class="bc-h">Foco em resultado</h3>
+      <p class="bc-p">Site bonito que não vende, não serve. Cada decisão tem um objetivo: gerar contato.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div style="text-align:center" class="rv">
+    <div class="bento-label">O que entregamos</div>
+    <h2 class="bento-h" style="margin-bottom:0">Serviços da <span class="grad">Flow Digital</span></h2>
+  </div>
+  <div class="serv-grid">
+    <div class="sc rv d1">
+      <div class="sc-num">01 · Principal</div>
+      <span class="sc-icon">⚡</span>
+      <h3 class="sc-h">Landing Page Profissional</h3>
+      <p class="sc-p">Página de conversão completa, rápida e conectada ao seu WhatsApp. Feita para transformar quem visita em quem compra.</p>
+    </div>
+    <div class="sc rv d2">
+      <div class="sc-num">02 · Instagram</div>
+      <span class="sc-icon">🔗</span>
+      <h3 class="sc-h">Link na Bio Otimizado</h3>
+      <p class="sc-p">Bio link personalizado que organiza seus serviços, contatos e redes em uma página única e profissional.</p>
+    </div>
+    <div class="sc rv d3">
+      <div class="sc-num">03 · Completo</div>
+      <span class="sc-icon">🌐</span>
+      <h3 class="sc-h">Site Institucional</h3>
+      <p class="sc-p">Presença digital completa para o seu negócio local em Santos, com design moderno e estratégia de conversão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner rv">
+    <div class="bento-label">Bora começar?</div>
+    <h2 class="cta-h">Seu negócio merece<br>um site que <span class="grad">vende</span></h2>
+    <p class="cta-p">Fale com a Flow Digital agora. Criamos a landing page perfeita para transformar seu Instagram em máquina de clientes.</p>
+    <div class="cta-btns">
+      <a class="btn-wa" href="https://wa.me/5513999999999?text=Oi%20Flow%20Digital!%20Vim%20pelo%20site%20e%20quero%20uma%20landing%20page." target="_blank">💬 Chamar no WhatsApp</a>
+      <a class="btn-ig" href="https://www.instagram.com/flowdigital.webcreator/" target="_blank">📸 Ver no Instagram</a>
+    </div>
+    <p class="cta-note">Atendimento rápido · Orçamento sem compromisso · Santos e região</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="fl"><div class="fl-dot"></div>Flow Digital</div>
+    <div style="font-size:.72rem;color:#374151;margin-top:3px">WebSite Creator · Santos, SP</div>
+  </div>
+  <div class="f-links">
+    <a href="#bento">Serviços</a>
+    <a href="https://www.instagram.com/flowdigital.webcreator/" target="_blank">Instagram</a>
+    <a href="#cta">Contato</a>
+  </div>
+  <div class="f-copy">© 2025 Flow Digital · Transformando cliques em clientes</div>
+</footer>
+
+<style>
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+
+<script>
+const rv = document.querySelectorAll('.rv');
+const ob = new IntersectionObserver(e => {
+  e.forEach(x => { if(x.isIntersecting) x.target.classList.add('in') });
+},{threshold:0.07});
+rv.forEach(el => ob.observe(el));
+</script>
+</body>
+</html>
